@@ -1,0 +1,29 @@
+<section class="content mt-0">
+  <div class="container-fluid">
+    <div class="row">
+      <div class="col-md-12 ">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a routerLink="/dashboard" routerLinkActive="active"><i class="nav-icon fas fa-tachometer-alt"></i>&nbsp;Dashboard</a></li>
+          <li class="breadcrumb-item active text-info">User Management</li>
+        </ol>
+      </div>
+    </div>
+    <div class="row">
+        <div class="card card-primary card-outline">
+          <div class="card-body">
+             <ejs-grid #Grid [allowSorting]="true" [allowPaging]="true" [pageSettings]='pageSettings' [editSettings]="editSettings" [toolbar]="toolbar" (toolbarClick)='toolbarClick($event)' [gridLines]="lines" (actionBegin)='actionBegin($event)' (actionComplete)='actionComplete($event)'>
+              <e-columns>
+                  <e-column field='email' headerText='Email' [isPrimaryKey]="true" width="200"></e-column>
+                  <e-column field='userName' headerText="User Name" width="180"></e-column>
+                  <e-column field='userRole' headerText="User Role" width="180"></e-column>
+                </e-columns>
+            </ejs-grid>
+          </div>
+        </div>
+    </div>
+  </div>
+</section>
+
+<ngx-spinner type="ball-scale-multiple"></ngx-spinner>
+
+

@@ -1,0 +1,110 @@
+<section class="content mt-0">
+  <div class="container-fluid">
+    <div class="row">
+      <div class="col-md-12 ">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a routerLink="/" routerLinkActive="active"><i class="nav-icon fas fa-tachometer-alt"></i>&nbsp;Dashboard</a></li>
+          <li class="breadcrumb-item active text-info">Labor GateOut</li>
+        </ol>
+      </div>
+    </div>
+    <div class="row">
+        <div class="card card-primary card-outline">
+          <div class="card-body">
+            <div class="row">
+              <div class="col-md-12 col-lg-12 text-left">
+                <h5 class="card-title">Labor Gate Out</h5>
+                <Form [formGroup]="optionForm">
+                  <div class="row btns">
+                    <div class="col-lg-3 col-12 mb-2">
+                      <div class="row">
+                        <label for="fromDate" class="col-sm-4 col-form-label requiredfield">Date:</label>
+                        <div class="col-sm-8 p-0">
+                            <ejs-datepicker formControlName="fromDate" [format]="formatfilter" floatLabelType='Always'>
+                            </ejs-datepicker>
+                        </div>
+                       </div>
+                      </div>
+                      <div class="col-lg-3 col-12 mb-2">
+                       <div class="row">
+                         <label for="toDate" class="col-sm-4 col-form-label requiredfield">To:</label>
+                          <div class="col-sm-8 p-0">
+                            <ejs-datepicker formControlName="toDate"   [format]="formatfilter"   floatLabelType='Always'>
+                             </ejs-datepicker>
+                           </div>
+                         </div>
+                       </div>
+                       <div class="col-lg-4 col-12 mb-2">
+                        <div class="row">
+                          <label for="location" class="col-sm-4 col-form-label requiredfield">Location:</label>
+                           <div class="col-sm-8 p-0">
+                             <ejs-dropdownlist formControlName="location"  [(value)]="location" [dataSource]="locationList" [fields]="{ text: 'description', value: 'description' }" floatLabelType='Always'>
+                              </ejs-dropdownlist>
+                            </div>
+                          </div>
+                        </div>
+                       <div class="col-lg-2 col-12 mt-1">
+                        <button type="button" class="btn btn-sm btn-info" [disabled]="!optionForm.valid" (click)="loadTableData()">
+                          <i class="fas fa-eye"></i> &nbsp; View
+                        </button>
+                      </div>
+                   </div>
+
+                </Form>
+              </div>
+            </div>
+            <ejs-grid #Grid [allowSorting]="true" [allowPaging]="true"  [pageSettings]='pageSettings' [editSettings]="editSettings" [allowExcelExport]='true' [toolbar]="toolbar" (actionBegin)='actionBegin($event)' (toolbarClick)='toolbarClick($event)' [gridLines]="lines" (excelQueryCellInfo)='exportQueryCellInfo($event)'>
+              <e-columns>
+                <e-column field='outDate' headerText='Out Date' type="date" format="dd-MM-yyyy hh:mm:ss a" width="170"></e-column>
+                <e-column field='id' headerText='ID' [isPrimaryKey]="true" width="90"></e-column>
+                <e-column field='labourID' headerText='Labor ID' width="150"></e-column>
+                <e-column field='name' headerText="Name" width="200"></e-column>
+                <e-column field='nrc' headerText='NRC' width="160"></e-column>
+                <e-column field='gender' headerText="Gender" width="80"></e-column>
+                <e-column field='phone' headerText='Phone' width="150"></e-column>
+                <e-column field='labor_Group' headerText="Labor Group" width="150"></e-column>
+                <e-column field='address' headerText="Address" width="250"></e-column>
+                <e-column field='location' headerText="Location" width="100"></e-column>
+                <e-column field='outRemark' headerText="Remark" width="200"></e-column>
+                <e-column field='createdDate' headerText='Created Date' type="date" format="dd-MM-yyyy" width="130"></e-column>
+              </e-columns>
+              <ng-template #editSettingsTemplate let-data>
+                <form [formGroup]="gateOutForm">
+                  <div class="row">
+                    <div class="form-group col-md-6">
+                      <label for="labourID" class="font-weight-normal requiredfield">Labor ID</label>
+                      <ejs-textbox formControlName="labourID"  tabindex="1" autocomplete="off" (change)="onLaborChange($event.value)"></ejs-textbox>
+                      <div id="labourIDError" [style.visibility]='validateControl("labourID")? "visible": "hidden"'>
+                          <label class="e-error" for="labourID" id="labourID-info" style="display: block;">*Labour ID is required</label>
+                      </div>
+                    </div>
+                    <div class="form-group col-md-6">
+                      <label for="name" class="font-weight-normal requiredfield">Name</label>
+                      <ejs-textbox formControlName="name" tabindex="2" autocomplete="off" readonly="true"></ejs-textbox>
+                    </div>
+                  </div>
+                  <div class="row">
+                    <div class="form-group col-md-12">
+                      <label class="font-weight-normal">Remark</label>
+                      <textarea
+                      autocomplete="off"
+                      formControlName="outRemark"
+                      placeholder="Enter Out Remark"
+                      class="form-control form-control-md"
+                      autocomplete="off"
+                      tabindex="3"
+                      maxlength="250"></textarea>
+                    </div>
+                  </div>
+
+                </form>
+              </ng-template>
+            </ejs-grid>
+          </div>
+        </div>
+    </div>
+  </div>
+</section>
+<ngx-spinner type="ball-scale-multiple"></ngx-spinner>
+
+

@@ -1,0 +1,43 @@
+.vertical-menu {
+  background-color: #2e3759;
+  color: #fff;
+
+  .sidebar-menu-scroll {
+    background-color:#2e3759;
+  }
+
+  #sidebar-menu {
+    background-color: inherit;
+
+    .metismenu {
+      background-color: inherit;
+
+      li {
+        a {
+           color: #adb5bd; /* Text color for menu items */
+
+          &:hover, &.active {
+            background-color: #495057; /* Background color on hover/active */
+             color: #fff;
+          }
+        }
+
+        .sub-menu {
+          background-color: #495057; /* Background color for submenu items */
+
+          li {
+            a {
+              color: #adb5bd;
+
+              &:hover, &.active {
+                background-color: #6c757d;
+                color: #fff;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+

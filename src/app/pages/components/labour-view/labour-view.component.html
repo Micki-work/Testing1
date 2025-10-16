@@ -1,0 +1,40 @@
+<section class="content">
+  <div class="container-fluid">
+    <div class="row">
+      <div class="col-md-12">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a routerLink="/">Dashboard</a></li>
+          <li class="breadcrumb-item">Labor</li>
+          <li class="breadcrumb-item active">Labor Card</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col-md-12">
+        <div class="card card-primary card-outline">
+          <div class="card-header">
+            <div class="row">
+              <div class="col-md-6 col-lg-6 text-left">
+                <h5 class="card-title">Labor Card</h5>
+              </div>
+
+              <div class="col-md-6 col-lg-6 text-end">
+                <a routerLink="/labour-register" class="btn btn-sm btn-secondary m-1" >
+                 <i class="fa fa-arrow-circle-left"></i> &nbsp; Back
+                </a>
+                </div>
+
+            </div>
+          </div>
+          <div class="card-body">
+            <div style="display: flex;align-items: center;justify-content: center;">
+              <iframe id="pdfViewer" width="100%" height="600" [src]=iframeUrl type="application/pdf"></iframe>
+            </div>
+          </div>
+        </div>
+    </div>
+    </div>
+</div>
+</section>
+

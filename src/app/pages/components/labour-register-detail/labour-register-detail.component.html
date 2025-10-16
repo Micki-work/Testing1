@@ -1,0 +1,222 @@
+<div class="wrapper">
+  <div class="content-wrapper">
+    <div class="container-fluid">
+      <app-page-title title="Labour" [breadcrumbItems]="breadCrumbItems"></app-page-title>
+    </div>
+    <section class="content my-0">
+      <div class="container-fluid">
+        <div class="row">
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">
+                  <span *ngIf="this.isAdd">New Labour</span>
+                  <span *ngIf="!this.isAdd">Edit Labour</span>
+                </h3>
+              </div>
+              <div class="card-body">
+                  <div class="card">
+                    <div class="card-body">
+                      <form [formGroup]="labourForm" >
+                            <div class="row my-0">
+                              <label class="col-md-2 requiredfield" *ngIf="!this.isAdd">ID:</label>
+                              <div class="form-group col-md-4" *ngIf="!this.isAdd">
+                                <ejs-textbox
+                                 formControlName="labourID"
+                                 class="form-control form-control-sm"
+                                 tabindex="0" readonly="true" />
+                              </div>
+                              <label class="col-md-2 requiredfield">Name:</label>
+                              <div class="form-group col-md-4">
+                               <ejs-textbox
+                                formControlName="name"
+                                class="form-control form-control-sm"
+                                placeholder="Enter name"
+                                autocomplete="off"
+                                tabindex="1" maxlength="100"/>
+                              </div>
+                            </div>
+                            <div class="row">
+                              <label class="col-md-2">MName:</label>
+                              <div class="form-group col-md-4">
+                                <ejs-textbox
+                                  formControlName="mName"
+                                  class="form-control form-control-sm"
+                                  placeholder="Enter Myanmar Name"
+                                  autocomplete="off"
+                                  tabindex="2"
+                                  maxlength="100" />
+                                </div>
+                                <label class="col-md-2">NRC:</label>
+                                <div class="form-group col-md-4">
+                                <ejs-textbox
+                                  formControlName="nrc"
+                                  class="form-control form-control-sm"
+                                  autocomplete="off"
+                                  placeholder="Enter nrc"
+                                  tabindex="3"
+                                  maxlength="25" />
+                                </div>
+                             </div>
+                         <div class="row">
+                            <label class="col-md-2 requiredfield">Gender:</label>
+                            <div class="form-group col-md-4">
+                              <ejs-dropdownlist
+                                formControlName="gender"
+                                [dataSource]='genderList'
+                                placeholder="Select One"
+                                class="form-control form-control-sm"
+                                autocomplete="off"
+                                tabindex="4" />
+                             </div>
+                             <label class="col-md-2">Phone:</label>
+                             <div class="form-group col-md-4">
+                              <ejs-textbox
+                                formControlName="phone"
+                                class="form-control form-control-sm"
+                                autocomplete="off"
+                                placeholder="Enter your phone no."
+                                tabindex="5"
+                                format="Number"
+                                maxlength="50" />
+                              </div>
+                           </div>
+                           <div class="row">
+                            <label class="col-md-2 requiredfield">LaborGroup:</label>
+                            <div class="form-group col-md-4">
+                              <ejs-dropdownlist
+                                  formControlName="labor_Group"
+                                  [dataSource]='labourGroupList'
+                                  [fields]="{ text: 'groupName', value: 'groupName' }"
+                                  placeholder="Select One"
+                                  class="form-control form-control-sm"
+                                  (change)="onLaborGroupChange($event.value)"
+                                  autocomplete="off"
+                                  tabindex="6"/>
+                             </div>
+                             <label class="col-md-2">Sub Group:</label>
+                             <div class="form-group col-md-4">
+                              <ejs-dropdownlist
+                                formControlName="subGroup"
+                                id="subGroup"
+                                [dataSource]="subGroupList"
+                                [fields]="{ text: 'subGroup', value: 'subGroup' }"
+                                autocomplete="off"
+                                class="form-control form-control-sm"
+                                placeholder="Select Sub Group Name"
+                                tabindex="7"
+                                maxlength="50"/>
+                              </div>
+                           </div>
+                          <div class="row">
+                            <div class="col-md-6">
+
+                              <div class="row">
+                                <label class="col-md-4">Location:</label>
+                                <div class="form-group col-md-8">
+                                  <ejs-dropdownlist
+                                    formControlName="location"
+                                    [dataSource]='locationList'
+                                    [fields]="{ text: 'description', value: 'description' }"
+                                    class="form-control form-control-sm"
+                                    placeholder="Select One"
+                                    autocomplete="off"
+                                    tabindex="8" />
+                                </div>
+                              </div>
+                              <div class="row">
+                                <label class="col-md-4 requiredfield">Profile:</label>
+                                <div class="form-group col-md-2">
+                                  <button class="btn btn-sm btn-block btn-secondary" (click)="fileInput.click()">Upload</button>
+                                  <input #fileInput type="file" formControlName="photo" accept="image/*" style="display: none" (change)="onFileSelected($event)">
+                                </div>
+                                <div class="col-md-2">
+                                  <button
+                                    class="btn btn-sm btn-block btn-success"
+                                    (click)="takePhoto()">
+                                    Take
+                                  </button>
+                              </div>
+
+                            </div>
+                          </div>
+                          <div class="col-md-6 justify-content-center">
+                            <div class="row container text-center">
+                              <div *ngIf="this.isWebCam">
+                                <webcam
+                                  [trigger]="invokeObservable"
+                                  (imageCapture)="captureImg($event)"
+                                  [height]="200"
+                                  [width]="200"></webcam>
+                              </div>
+                              <div class="text-center" *ngIf="showImg">
+                                <div id="results">Your taken image here...</div>
+                                <img [src]="this.sysImage" [height]="200" [width]="200" class="text-center" />
+                              </div>
+                              <br />
+                              <div class="col-md-12" *ngIf="this.isWebCam">
+                                <button class="btn btn-info" (click)="getSnapshot()" style="margin: 5px;">
+                                  Capture Image
+                                </button>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                     <div class="row">
+                      <label class="col-md-2">Address:</label>
+                      <div class="form-group col-md-4">
+                        <textarea
+                          autocomplete="off"
+                          formControlName="address"
+                          placeholder="Enter address"
+                          class="form-control form-control-md"
+                          autocomplete="off"
+                          tabindex="9"
+                          maxlength="250"></textarea>
+                      </div>
+                     </div>
+                     <div class="row">
+                      <label class="col-md-2">Remark:</label>
+                      <div class="form-group col-md-4">
+                        <textarea
+                          autocomplete="off"
+                          formControlName="remark"
+                          placeholder="Enter remark"
+                          class="form-control form-control-md"
+                          autocomplete="off"
+                          tabindex="10"
+                          maxlength="250"></textarea>
+                      </div>
+                     </div>
+                     <div class="row">
+                      <label class="col-md-2 requiredfield">IsActive:</label>
+                      <div class="form-group col-md-2">
+                        <ejs-checkbox formControlName="isActive" tabindex="9" checked="true"></ejs-checkbox>
+                      </div>
+                     </div>
+                     <div class="row col-6">
+                      <div class="col-md-4 col-sm-6"></div>
+                      <div class="col-md-2 col-sm-6">
+                        <button
+                          class="btn btn-block btn-info"
+                          (click)="saveLabour()" [disabled]="!labourForm.valid">
+                          Save</button>&nbsp;
+                      </div>
+                      <div class="col-md-2 col-sm-6">
+                        <button
+                          class="btn btn-block btn-danger"
+                          routerLink="/labour-register">
+                          Cancel
+                         </button>
+                       </div>
+                      </div>
+                    </form>
+                   </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+        </div>
+    </section>
+  </div>
+</div>
+<ngx-spinner type="ball-scale-multiple"></ngx-spinner>
